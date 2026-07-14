@@ -1,16 +1,26 @@
-import mongoose from "mongoose";
-import {DB_NAME} from "./constants"
+// require('dotenv').config({path: './env})  But this is destroying our consistency so we need an import statement.
+
+import dotenv from "dotenv";
+import connectDB from "./db/index.js";
+
+dotenv.config({
+    path: 'public/temp/.env'
+})
+//Also write "dev": "nodemon -r dotenv/config --experimental-json-modules src/index.js"  in package.json
+
+connectDB()
 
 
 
 
-
-
-
+// ALways use try catch for db connect. ALways think that database is in another continent. 
 
 
 // import express from 'express';
 // const app = express();
+
+//; first before IFFE to clean up any intending code
+
 // ; ( async () =>{
 //     try {
 //         await mongoose.connect(`${process.env.MONGODB_URI}/${DB_NAME}`)
