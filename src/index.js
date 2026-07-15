@@ -9,6 +9,14 @@ dotenv.config({
 //Also write "dev": "nodemon -r dotenv/config --experimental-json-modules src/index.js"  in package.json
 
 connectDB()
+.then( ()=>{
+    application.listen(processFiles.env.PORT || 8000 , ()=>{
+        console.log(`Server is running at ${process.env.PORT}`);
+    });
+})
+.catch( (err)=>{
+    console.log("MONGODB Conection error", err);
+})
 
 
 
