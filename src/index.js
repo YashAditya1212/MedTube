@@ -10,7 +10,7 @@ dotenv.config({
 
 connectDB()
 .then( ()=>{
-    application.listen(processFiles.env.PORT || 8000 , ()=>{
+    application.listen(process.env.PORT || 8000 , ()=>{
         console.log(`Server is running at ${process.env.PORT}`);
     });
 })

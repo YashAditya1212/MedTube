@@ -22,7 +22,7 @@ app.use(express.urlencoded({
 //public folder to keep assets
 app.use(express.static("public"));
 
-app.use(cookieParser);
+app.use(cookieParser());
 
 
 
